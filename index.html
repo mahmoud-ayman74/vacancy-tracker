@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vacancy Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── Header ── -->
+    <div class="header">
+      <h1>🗓️ Vacancy Tracker</h1>
+      <p>Track your leaves at work</p>
+    </div>
+
+    <!-- ── Balance Bar ── -->
+    <div class="balance-box">
+      <div class="balance-item">
+        <span class="balance-label">Total Allowed</span>
+        <span class="balance-value" id="balance-total">21 days</span>
+      </div>
+      <div class="balance-divider"></div>
+      <div class="balance-item">
+        <span class="balance-label">Days Taken</span>
+        <span class="balance-value taken" id="balance-taken">0 days</span>
+      </div>
+      <div class="balance-divider"></div>
+      <div class="balance-item">
+        <span class="balance-label">Remaining</span>
+        <span class="balance-value remaining" id="balance-remaining">21 days</span>
+      </div>
+      <div class="balance-progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- ── Summary Cards ── -->
+    <div class="cards">
+      <div class="card card-annual">
+        <span class="card-icon">🏖️</span>
+        <div>
+          <p class="card-label">Annual Leave</p>
+          <p class="card-days" id="total-annual">0 days</p>
+        </div>
+      </div>
+      <div class="card card-sick">
+        <span class="card-icon">🤒</span>
+        <div>
+          <p class="card-label">Sick Leave</p>
+          <p class="card-days" id="total-sick">0 days</p>
+        </div>
+      </div>
+      <div class="card card-emergency">
+        <span class="card-icon">🚨</span>
+        <div>
+          <p class="card-label">Emergency</p>
+          <p class="card-days" id="total-emergency">0 days</p>
+        </div>
+      </div>
+      <div class="card card-oracle-days">
+        <span class="card-icon">📋</span>
+        <div>
+          <p class="card-label">Oracle Days</p>
+          <p class="card-days" id="Oracle-Days">0 days</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Compensation Box ── -->
+    <div class="compensation-box">
+      <div class="comp-header">
+        <h2>⚖️ Compensation Days</h2>
+        <span class="comp-balance" id="comp-balance">Balance: 0 days</span>
+      </div>
+      <div class="comp-actions">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="comp-date" />
+        </div>
+        <div class="form-group">
+          <label>Number of Days</label>
+          <input type="number" id="comp-days" placeholder="e.g. 1" min="1" />
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <input type="text" id="comp-notes" placeholder="Optional notes..." />
+        </div>
+        <div class="comp-btns">
+          <button id="comp-add-btn" class="btn-add">➕ Worked</button>
+          <button id="comp-use-btn" class="btn-use">➖ Took Off</button>
+        </div>
+      </div>
+      <p id="comp-error" style="display:none; color:#ef4444; font-size:14px; margin-top:8px;"></p>
+
+      <!-- Compensation History -->
+      <div class="table-wrapper" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Action</th>
+              <th>Days</th>
+              <th>Notes</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="comp-table-body"></tbody>
+        </table>
+        <p id="comp-empty-msg">No compensation records yet.</p>
+      </div>
+    </div>
+
+    <!-- ── Add Form ── -->
+    <div class="form-box">
+      <h2>Add New Leave</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="input-date" />
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="input-type">
+            <option value="Annual">🏖️ Annual Leave</option>
+            <option value="Sick">🤒 Sick Leave</option>
+            <option value="Emergency">🚨 Emergency Leave</option>
+            <option value="Oracle-Days">📋 Oracle-Days</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Days</label>
+          <input type="number" id="input-days" placeholder="e.g. 2" min="1" />
+        </div>
+        <div class="form-group">
+          <label>Notes / Reason</label>
+          <input type="text" id="input-notes" placeholder="Optional notes..." />
+        </div>
+      </div>
+      <button id="add-btn">+ Add Leave</button>
+      <p id="form-error" style="display:none"></p>
+    </div>
+
+    <!-- ── Table ── -->
+    <div class="table-box">
+      <div class="table-header">
+        <h2>Leave Records</h2>
+        <span id="total-count">0 records</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Days</th>
+              <th>Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Rows added by JS -->
+          </tbody>
+        </table>
+        <p id="empty-msg">No leave records yet. Add your first one above!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="tracker.js"></script>
+</body>
+</html>
